@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.png" width="110" alt="Recovery Free">
+  <img src="assets/icon.png" width="110" alt="Fenec Recovery">
 </p>
 
-<h1 align="center">Recovery Free</h1>
+<h1 align="center">Fenec Recovery</h1>
 
 <p align="center">
   <b>Recuperação e reparo de arquivos 100% gratuito e de código aberto.</b><br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest"><b>⬇️ Baixar</b></a> ·
-  <a href="#-como-usar-passo-a-passo">Como usar</a> ·
+  <a href="TUTORIAL.md"><b>📖 Tutorial</b></a> ·
   <a href="#-o-que-ele-faz">Recursos</a> ·
   <a href="#-perguntas-frequentes">Dúvidas</a> ·
   <a href="CHANGELOG.md">Novidades</a> ·
@@ -19,12 +19,17 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/inicio.webp" width="860" alt="Tela inicial do Recovery Free: a raposa e a escolha do cartão">
+  <img src="docs/img/inicio.webp" width="860" alt="Tela inicial do Fenec Recovery: a raposa e a escolha do cartão">
 </p>
 
 <p align="center">
   <img src="docs/img/resultados.webp" width="425" alt="Resultados com miniaturas das fotos encontradas">
   <img src="docs/img/procurando.webp" width="425" alt="A raposa farejando o cartão durante a verificação">
+</p>
+
+<p align="center">
+  <a href="TUTORIAL.md"><img src="docs/img/tutorial/tour.webp" width="860" alt="Tour animado: escolher o cartão, procurar, escolher os arquivos, salvar e reparar"></a><br>
+  <sub>Tour pela interface — veja o <a href="TUTORIAL.md"><b>tutorial completo com imagens</b></a>.</sub>
 </p>
 
 ---
@@ -33,7 +38,7 @@
 
 Perder as fotos de um cartão SD — de uma viagem, de um filho, de um trabalho — é desesperador. Os programas
 de recuperação conhecidos cobram **centenas de reais** por uma licença, e muita gente simplesmente não tem esse
-dinheiro. O **Recovery Free** faz o mesmo trabalho **de graça, para sempre**, com código aberto para qualquer
+dinheiro. O **Fenec Recovery** faz o mesmo trabalho **de graça, para sempre**, com código aberto para qualquer
 pessoa conferir, melhorar e distribuir.
 
 ## ⬇️ Download
@@ -42,14 +47,17 @@ Vá em **[Releases](https://github.com/DhionathanRibeiro/recovery-free/releases/
 
 | Sistema | Arquivo | Como abrir |
 |---|---|---|
-| **Windows 10/11** | `RecoveryFree-Windows.exe` | Dê dois cliques e clique em **Sim** quando o Windows pedir permissão de administrador. Se aparecer “O Windows protegeu o computador”, clique em *Mais informações → Executar assim mesmo* (o programa ainda não tem assinatura digital paga). |
-| **macOS** | `RecoveryFree-macOS.zip` | Descompacte, clique com o botão direito em *RecoveryFree* → **Abrir**. Para ler discos: `sudo /caminho/RecoveryFree.app/Contents/MacOS/RecoveryFree` |
-| **Linux** | `RecoveryFree-Linux` | `chmod +x RecoveryFree-Linux && sudo -E ./RecoveryFree-Linux` |
+| **Windows 10/11** | `FenecRecovery-Windows.exe` | Dê dois cliques e clique em **Sim** quando o Windows pedir permissão de administrador. Se aparecer “O Windows protegeu o computador”, clique em *Mais informações → Executar assim mesmo* (o programa ainda não tem assinatura digital paga). |
+| **macOS** | `FenecRecovery-macOS.zip` | Descompacte, clique com o botão direito em *FenecRecovery* → **Abrir**. Para ler discos: `sudo /caminho/FenecRecovery.app/Contents/MacOS/FenecRecovery` |
+| **Linux** | `FenecRecovery-Linux` | `chmod +x FenecRecovery-Linux && sudo -E ./FenecRecovery-Linux` |
 
 > Por que precisa de administrador? Para ler o cartão/disco **diretamente**, setor por setor — inclusive as
 > áreas onde estão os arquivos apagados. O programa **nunca grava nada** no dispositivo de origem.
 
 ## 🧭 Como usar (passo a passo)
+
+> 📖 **Prefere ver com imagens?** O [**tutorial ilustrado**](TUTORIAL.md) mostra cada tela com marcadores
+> numerados, do “perdi minhas fotos” ao “voltaram!”, e traz soluções para quando algo dá errado.
 
 ### ⚠️ Antes de tudo — 3 regras de ouro
 1. **Pare de usar** o cartão/disco onde os arquivos estavam. Cada foto nova pode sobrescrever as antigas.
@@ -201,6 +209,11 @@ tests/                    # testes com imagens reais de FAT32, exFAT e NTFS (inc
 - O **site** do projeto (pasta `docs/`, com a demonstração interativa em `docs/demo`) é publicado no GitHub Pages.
 
 ## ❓ Perguntas frequentes
+
+**O app não abre.** No Windows: clique com o botão direito no `.exe` → *Propriedades* → **Desbloquear**; se a
+janela ficar em branco, instale o [Microsoft Edge WebView2 Runtime](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
+O app mostra o motivo de qualquer falha e grava os detalhes em `%APPDATA%\FenecRecovery\fenec-recovery.log` —
+veja [Se algo der errado](TUTORIAL.md#se-algo-der-errado).
 
 **O programa pode estragar meu cartão?** Não. A origem é aberta apenas para leitura.
 

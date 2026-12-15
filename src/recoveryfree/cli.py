@@ -110,7 +110,7 @@ def cmd_repair(a):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="recoveryfree", description="Recovery Free — recuperação e reparo de arquivos")
+    p = argparse.ArgumentParser(prog="recoveryfree", description="Fenec Recovery — recuperação e reparo de arquivos")
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("devices", help="lista discos, cartões SD e pendrives")

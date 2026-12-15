@@ -3,9 +3,9 @@
     cd frontend && npm ci && npm run build   # a interface (vai para src/recoveryfree/gui/web)
     python packaging/build.py
 
-Windows: dist/RecoveryFree.exe (pede permissão de Administrador ao abrir; usa o Edge WebView2 do sistema)
-macOS:   dist/RecoveryFree.app (usa o WebKit do sistema)
-Linux:   dist/RecoveryFree     (leva o Qt WebEngine junto)
+Windows: dist/FenecRecovery.exe (pede permissão de Administrador ao abrir; usa o Edge WebView2 do sistema)
+macOS:   dist/FenecRecovery.app (usa o WebKit do sistema)
+Linux:   dist/FenecRecovery     (leva o Qt WebEngine junto)
 """
 import os
 import sys
@@ -20,7 +20,7 @@ if not os.path.exists(os.path.join(WEB, "index.html")):
 sep = ";" if os.name == "nt" else ":"
 args = [
     os.path.join(ROOT, "packaging", "run.py"),
-    "--name", "RecoveryFree",
+    "--name", "FenecRecovery",
     "--noconfirm",
     "--clean",
     "--paths", os.path.join(ROOT, "src"),

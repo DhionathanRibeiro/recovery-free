@@ -1,6 +1,28 @@
 # Histórico de versões
 
-Todas as mudanças importantes do Recovery Free ficam registradas aqui.
+Todas as mudanças importantes do Fenec Recovery ficam registradas aqui.
+
+## [1.2.0] — 2026-12-15
+
+### Novo nome: **Fenec Recovery** 🦊
+- O app agora se chama **Fenec Recovery**, irmão do Fenec Download. Os executáveis passam a se chamar
+  `FenecRecovery-Windows.exe`, `FenecRecovery-macOS.zip` e `FenecRecovery-Linux`.
+
+### Correções
+- **O app não fechava mais calado quando algo dava errado ao abrir.** Agora:
+  - qualquer falha mostra uma janela com o motivo e o que fazer (por exemplo, instalar o Microsoft Edge WebView2 Runtime);
+  - os detalhes ficam em `fenec-recovery.log`, na pasta de dados do app;
+  - se a interface não carregar (janela em branco), o app avisa em vez de ficar parado.
+- No Windows, o app sempre usa o motor moderno (Edge WebView2), nunca o antigo do Internet Explorer.
+- No executável sem console, mensagens internas não derrubam mais o app.
+
+### Tutorial
+- Novo **[tutorial ilustrado](TUTORIAL.md)**: cada tela com marcadores numerados, tour animado, atalhos e “se algo der errado”.
+- Capturas de tela atualizadas no README e no site, que também ganhou uma seção de tutorial.
+
+### Por dentro
+- Os executáveis de Windows, macOS e Linux agora são **abertos de verdade no GitHub Actions** (teste de fumaça)
+  antes de cada publicação, e também sempre que a janela, a interface ou o empacotamento mudam.
 
 ## [1.1.0] — 2026-12-15
 

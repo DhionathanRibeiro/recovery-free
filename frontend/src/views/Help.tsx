@@ -20,7 +20,7 @@ const GUIDES: { icon: IconName; title: string; when: string; steps: ReactNode[];
         <b>Conecte</b> o cartão SD (com um leitor), pendrive ou HD. <b>Não grave nada nele</b> a partir de agora.
       </>,
       <>
-        No Windows, abra o Recovery Free <b>como administrador</b> (o app avisa e reabre para você).
+        No Windows, abra o Fenec Recovery <b>como administrador</b> (o app avisa e reabre para você).
       </>,
       <>
         Em <b>Recuperar</b>, escolha o dispositivo e clique em <b>Procurar arquivos</b>. Deixe a verificação profunda ligada.
@@ -85,7 +85,7 @@ const FAQ: [string, ReactNode][] = [
   ['O programa pode estragar meu cartão?', 'Não. O dispositivo de origem é aberto somente para leitura. Nada é gravado nele.'],
   ['Por que alguns arquivos recuperados não abrem?', 'Se a área foi sobrescrita por arquivos novos, os dados não existem mais. Arquivos fragmentados (comuns em HDs cheios) também podem sair incompletos na verificação profunda. Tente a aba Reparar.'],
   ['Funciona em SSD?', 'SSDs com TRIM apagam fisicamente os dados pouco depois da exclusão — a recuperação costuma ser impossível. Cartões SD e pendrives normalmente não fazem isso.'],
-  ['Meus arquivos são enviados para algum lugar?', 'Nunca. O Recovery Free funciona 100% offline. Nada sai do seu computador.'],
+  ['Meus arquivos são enviados para algum lugar?', 'Nunca. O Fenec Recovery funciona 100% offline. Nada sai do seu computador.'],
   ['É gratuito mesmo?', 'Sim, para sempre. É software livre (GPL-3.0): qualquer pessoa pode usar, estudar, melhorar e compartilhar.'],
 ]
 
@@ -161,7 +161,7 @@ export function Help() {
           <FoxLogo size={44} />
           <div className="min-w-0 flex-1">
             <div className="text-[16px] font-bold">
-              Recovery <span className="text-fenec">Free</span> <span className="text-[13px] font-medium text-[var(--fg-3)]">versão {info?.version}</span>
+              Fenec <span className="text-fenec">Recovery</span> <span className="text-[13px] font-medium text-[var(--fg-3)]">versão {info?.version}</span>
             </div>
             <p className="mt-1 text-[13px] leading-relaxed text-[var(--fg-2)]">
               Livre, gratuito e de código aberto (GPL-3.0) — feito para que ninguém precise pagar centenas de reais para ter as suas memórias de volta. Funciona 100% offline.

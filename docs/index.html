@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Free — recupere seus arquivos de graça</title>
+<title>Fenec Recovery — recupere seus arquivos de graça</title>
 <meta name="description" content="Recupere fotos, vídeos e documentos apagados ou corrompidos de cartões SD, pendrives, HDs e SSDs. Gratuito e de código aberto.">
 <link rel="icon" href="img/logo.svg">
 <meta property="og:image" content="img/inicio.webp">
@@ -68,15 +68,19 @@
   footer a { color:var(--fg2); }
   .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
   .reveal.in { opacity:1; transform:none; }
-  @media (max-width: 900px) { .grid3,.steps,.dl,.pair { grid-template-columns:1fr; } .hero h1 { font-size:42px; } nav a:not(.btn) { display:none; } .demo iframe { height:640px; } }
+  .tuts { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+  .tut { display:flex; flex-direction:column; gap:8px; text-decoration:none; color:var(--fg2); font-size:13.5px; font-weight:600; }
+  .tut img { width:100%; border-radius:14px; border:1px solid rgba(255,255,255,.08); transition:transform .25s, border-color .25s; }
+  .tut:hover img { transform:translateY(-3px); border-color:rgba(255,138,61,.6); } .tut:hover { color:var(--fg); }
+  @media (max-width: 900px) { .tuts { grid-template-columns:1fr 1fr; } .grid3,.steps,.dl,.pair { grid-template-columns:1fr; } .hero h1 { font-size:42px; } nav a:not(.btn) { display:none; } .demo iframe { height:640px; } }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
 </style>
 </head>
 <body>
 <nav>
   <div class="bar">
-    <img src="img/logo.svg" alt=""><b>Recovery <span class="grad">Free</span></b><span class="sp"></span>
-    <a href="#demo">Experimente</a><a href="#como-usar">Como usar</a><a href="#reparo">Reparo</a>
+    <img src="img/logo.svg" alt=""><b>Fenec <span class="grad">Recovery</span></b><span class="sp"></span>
+    <a href="#demo">Experimente</a><a href="#como-usar">Como usar</a><a href="#tutorial">Tutorial</a><a href="#reparo">Reparo</a>
     <a href="https://github.com/DhionathanRibeiro/recovery-free">GitHub</a>
     <a class="btn" href="#download">Baixar grátis</a>
   </div>
@@ -118,8 +122,8 @@
     <h2 class="reveal">Experimente agora</h2>
     <p class="lead reveal">Esta é a interface de verdade, rodando no navegador com um cartão de exemplo. Escolha um dispositivo, procure, marque as fotos e salve — nada é lido ou gravado no seu computador.</p>
     <div class="demo reveal">
-      <div class="chrome"><i></i><i></i><i></i><span>Recovery Free — demonstração</span></div>
-      <iframe src="demo/index.html" title="Demonstração interativa do Recovery Free" loading="lazy"></iframe>
+      <div class="chrome"><i></i><i></i><i></i><span>Fenec Recovery — demonstração</span></div>
+      <iframe src="demo/index.html" title="Demonstração interativa do Fenec Recovery" loading="lazy"></iframe>
     </div>
   </div>
 </section>
@@ -139,6 +143,26 @@
       <figure class="reveal"><img src="img/inicio.webp" alt="" loading="lazy"><figcaption>Escolha do cartão ou disco</figcaption></figure>
       <figure class="reveal"><img src="img/procurando.webp" alt="" loading="lazy"><figcaption>A busca, com os achados aparecendo ao vivo</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section id="tutorial">
+  <div class="wrap">
+    <h2 class="reveal">Tutorial <span class="grad">ilustrado</span></h2>
+    <p class="lead reveal">Cada tela do app com marcadores numerados. Clique numa imagem para ampliar, ou leia o <a href="https://github.com/DhionathanRibeiro/recovery-free/blob/claude/busy-carson-oicu1q/TUTORIAL.md">tutorial completo</a>.</p>
+    <figure class="reveal"><img src="img/tutorial/tour.webp" alt="Tour animado pelo Fenec Recovery" loading="lazy"></figure>
+    <div class="tuts">
+      <a class="tut reveal" href="img/tutorial/01-escolher-local.webp" target="_blank"><img src="img/tutorial/01-escolher-local.webp" alt="1 · Escolha o cartão, pendrive ou HD" loading="lazy"><span>1 · Escolha o cartão, pendrive ou HD</span></a>
+      <a class="tut reveal" href="img/tutorial/02-procurando.webp" target="_blank"><img src="img/tutorial/02-procurando.webp" alt="2 · A raposa procura — tudo ao vivo" loading="lazy"><span>2 · A raposa procura — tudo ao vivo</span></a>
+      <a class="tut reveal" href="img/tutorial/03-resultados.webp" target="_blank"><img src="img/tutorial/03-resultados.webp" alt="3 · Filtre, veja a prévia e marque" loading="lazy"><span>3 · Filtre, veja a prévia e marque</span></a>
+      <a class="tut reveal" href="img/tutorial/04-salvar.webp" target="_blank"><img src="img/tutorial/04-salvar.webp" alt="4 · Salve em outro disco" loading="lazy"><span>4 · Salve em outro disco</span></a>
+      <a class="tut reveal" href="img/tutorial/05-pronto.webp" target="_blank"><img src="img/tutorial/05-pronto.webp" alt="Pronto! Seus arquivos voltaram" loading="lazy"><span>Pronto! Seus arquivos voltaram</span></a>
+      <a class="tut reveal" href="img/tutorial/06-reparar-escolher.webp" target="_blank"><img src="img/tutorial/06-reparar-escolher.webp" alt="Reparar · arraste o arquivo que não abre" loading="lazy"><span>Reparar · arraste o arquivo que não abre</span></a>
+      <a class="tut reveal" href="img/tutorial/07-reparar-diagnostico.webp" target="_blank"><img src="img/tutorial/07-reparar-diagnostico.webp" alt="Reparar · diagnóstico e referência" loading="lazy"><span>Reparar · diagnóstico e referência</span></a>
+      <a class="tut reveal" href="img/tutorial/08-reparar-pronto.webp" target="_blank"><img src="img/tutorial/08-reparar-pronto.webp" alt="Reparar · cópia consertada, original intacto" loading="lazy"><span>Reparar · cópia consertada, original intacto</span></a>
+      <a class="tut reveal" href="img/tutorial/09-imagem-disco.webp" target="_blank"><img src="img/tutorial/09-imagem-disco.webp" alt="Cartão com defeito · copie uma vez, recupere da cópia" loading="lazy"><span>Cartão com defeito · copie uma vez, recupere da cópia</span></a>
+    </div>
+    <div class="rules reveal"><b>O app não abre?</b> No Windows, clique com o botão direito no <code>.exe</code> → <i>Propriedades</i> → <b>Desbloquear</b>, e aceite o pedido de administrador. Se a janela ficar em branco, instale o <a href="https://go.microsoft.com/fwlink/p/?LinkId=2124703">Microsoft Edge WebView2 Runtime</a> (gratuito). Qualquer falha é explicada numa janela e registrada em <code>%APPDATA%\FenecRecovery\fenec-recovery.log</code>. <a href="https://github.com/DhionathanRibeiro/recovery-free/blob/claude/busy-carson-oicu1q/TUTORIAL.md#se-algo-der-errado">Mais soluções</a>.</div>
   </div>
 </section>
 
@@ -168,18 +192,18 @@
     <p class="lead reveal">As versões novas são publicadas automaticamente a cada atualização.</p>
     <div class="dl">
       <div class="card reveal"><div class="ico">🪟</div><h3>Windows 10/11</h3><p>Abra e permita como Administrador.</p>
-        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-Windows.exe">Baixar .exe</a></div>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/FenecRecovery-Windows.exe">Baixar .exe</a></div>
       <div class="card reveal"><div class="ico">🍎</div><h3>macOS</h3><p>Botão direito → Abrir.</p>
-        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-macOS.zip">Baixar .zip</a></div>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/FenecRecovery-macOS.zip">Baixar .zip</a></div>
       <div class="card reveal"><div class="ico">🐧</div><h3>Linux</h3><p>Execute com <code>sudo -E</code>.</p>
-        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-Linux">Baixar</a></div>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/FenecRecovery-Linux">Baixar</a></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    Recovery Free — software livre sob licença GPL-3.0. Feito para ajudar quem não pode pagar por uma licença.
+    Fenec Recovery — software livre sob licença GPL-3.0. Feito para ajudar quem não pode pagar por uma licença.
     · <a href="https://github.com/DhionathanRibeiro/recovery-free">Código-fonte</a>
     · <a href="https://github.com/DhionathanRibeiro/recovery-free/issues">Reportar problema</a>
     · Identidade visual do Fenec Download 🦊

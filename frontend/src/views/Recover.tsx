@@ -95,7 +95,7 @@ function Pick() {
           >
             {info.platform === 'win32'
               ? 'Para ler o cartão ou o HD diretamente (e achar arquivos apagados), o Windows exige permissão de administrador.'
-              : 'Para ler discos diretamente, abra o Recovery Free com sudo. Sem isso, só arquivos de imagem (.img) podem ser abertos.'}
+              : 'Para ler discos diretamente, abra o Fenec Recovery com sudo. Sem isso, só arquivos de imagem (.img) podem ser abertos.'}
           </Notice>
         )}
 

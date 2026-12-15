@@ -50,8 +50,8 @@ def _friendly(e: BaseException) -> str:
     msg = str(e) or e.__class__.__name__
     if isinstance(e, PermissionError) or "Permission denied" in msg or "Acesso negado" in msg or "WinError 5" in msg:
         if sys.platform == "win32":
-            return "Sem permissão para ler este dispositivo. Abra o Recovery Free como administrador."
-        return "Sem permissão para ler este dispositivo. Abra o Recovery Free com sudo."
+            return "Sem permissão para ler este dispositivo. Abra o Fenec Recovery como administrador."
+        return "Sem permissão para ler este dispositivo. Abra o Fenec Recovery com sudo."
     if isinstance(e, FileNotFoundError):
         return "O dispositivo ou arquivo não foi encontrado. Ele foi desconectado?"
     return msg

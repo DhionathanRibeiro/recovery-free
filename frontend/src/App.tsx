@@ -38,6 +38,8 @@ export function App() {
       set({ info: await a.info() })
       loadDevices()
       setReady(true)
+      // avisa o Python que a interface carregou (se não chegar, ele explica o problema à pessoa)
+      ;(window as unknown as { __rfReady: boolean }).__rfReady = true
       // o logo fica pelo menos um instante na tela, depois sai com elegância
       const wait = Math.max(0, 1100 - (performance.now() - t0))
       setTimeout(() => setSplash('out'), wait)
@@ -78,10 +80,10 @@ export function App() {
       {ready && (
         <div className={`flex h-full flex-col ${splash !== 'in' ? 'app-enter' : ''}`}>
           <header className="relative z-40 flex h-14 shrink-0 items-center gap-2.5 px-5">
-            <button className="flex cursor-pointer items-center gap-2.5" onClick={() => fox.current?.play('twitch')} aria-label="Recovery Free">
+            <button className="flex cursor-pointer items-center gap-2.5" onClick={() => fox.current?.play('twitch')} aria-label="Fenec Recovery">
               <FoxLogo ref={fox} size={24} idle listening={busy} />
               <span className="text-[14px] font-bold tracking-tight">
-                Recovery <span className="text-fenec">Free</span>
+                Fenec <span className="text-fenec">Recovery</span>
               </span>
             </button>
             <Island />
@@ -125,7 +127,7 @@ function Splash({ leaving }: { leaving: boolean }) {
       <div className="splash-inner">
         <FoxLogo ref={fox} size={96} className="splash-logo" />
         <div className="splash-name">
-          Recovery <span className="text-fenec">Free</span>
+          Fenec <span className="text-fenec">Recovery</span>
         </div>
       </div>
     </div>

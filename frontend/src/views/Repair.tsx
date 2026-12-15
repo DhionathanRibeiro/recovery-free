@@ -49,7 +49,7 @@ export function Repair() {
               Arquivo corrompido? <span className="bg-gradient-to-r from-[#ffb36b] to-[#ff7a2f] bg-clip-text text-transparent">A gente conserta.</span>
             </h1>
             <p className="mt-2 max-w-[600px] text-[14px] text-[var(--fg-2)]">
-              Fotos que abrem cinzas ou pela metade, vídeos que não tocam, documentos que dão erro. O Recovery Free cria uma <b>cópia consertada</b> — o original fica intacto.
+              Fotos que abrem cinzas ou pela metade, vídeos que não tocam, documentos que dão erro. O Fenec Recovery cria uma <b>cópia consertada</b> — o original fica intacto.
             </p>
           </div>
         </header>

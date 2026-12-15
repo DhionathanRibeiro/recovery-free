@@ -9,7 +9,7 @@ description = "Recuperação e reparo de arquivos gratuito e de código aberto (
 readme = "README.md"
 license = { text = "GPL-3.0-only" }
 requires-python = ">=3.9"
-authors = [{ name = "Recovery Free contributors" }]
+authors = [{ name = "Fenec Recovery contributors" }]
 keywords = ["data recovery", "recuperação de dados", "sd card", "file carving", "photo repair", "undelete"]
 dependencies = [
   "pywebview>=5.3",
@@ -32,9 +32,11 @@ dev = ["pytest", "pyinstaller"]
 
 [project.scripts]
 recoveryfree = "recoveryfree.__main__:main"
+fenec-recovery = "recoveryfree.__main__:main"
 
 [project.gui-scripts]
 recoveryfree-gui = "recoveryfree.gui.app:run"
+fenec-recovery-gui = "recoveryfree.gui.app:run"
 
 [project.urls]
 Homepage = "https://github.com/DhionathanRibeiro/recovery-free"
