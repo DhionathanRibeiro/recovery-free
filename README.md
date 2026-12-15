@@ -156,7 +156,7 @@ tests/                    # testes com imagens reais de FAT32, exFAT e NTFS
 ## 🔄 Atualizações automáticas no GitHub
 
 - A cada envio de código, os **testes** rodam no Windows, Linux e macOS (aba *Actions*).
-- A cada nova versão (tag `vX.Y.Z`), os **executáveis** são gerados e publicados em *Releases* automaticamente.
+- Sempre que a versão em `src/recoveryfree/__init__.py` muda, os **executáveis** de Windows, macOS e Linux são gerados e publicados em *Releases* automaticamente.
 - O **site** do projeto (pasta `docs/`) é publicado no GitHub Pages.
 
 ## ❓ Perguntas frequentes

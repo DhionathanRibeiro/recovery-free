@@ -1,18 +1,44 @@
 name: Gerar executáveis e publicar versão
 
-# Ao criar uma tag "v1.2.3" os executáveis de Windows, macOS e Linux são
-# gerados e publicados automaticamente na página de Releases do GitHub.
+# Publicação automática: sempre que a versão em src/recoveryfree/__init__.py
+# muda na branch principal, os executáveis de Windows, macOS e Linux são
+# gerados e uma nova versão (Release vX.Y.Z) é publicada no GitHub.
 on:
   push:
-    tags: ["v*"]
+    paths: ["src/recoveryfree/__init__.py", ".github/workflows/release.yml"]
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  versao:
+    name: Verificar versão
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      publicar: ${{ steps.v.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python3 -c "import re;print(re.search(r'__version__ = \"(.+?)\"', open('src/recoveryfree/__init__.py').read()).group(1))")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "A versão v$VERSION já foi publicada."
+            echo "publicar=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nova versão: v$VERSION"
+            echo "publicar=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Executável ${{ matrix.name }}
+    needs: versao
+    if: needs.versao.outputs.publicar == 'true'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -50,8 +76,7 @@ jobs:
 
   release:
     name: Publicar Release
-    needs: build
-    if: startsWith(github.ref, 'refs/tags/')
+    needs: [versao, build]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -60,10 +85,12 @@ jobs:
           path: artefatos
           merge-multiple: true
       - name: Notas da versão (a partir do CHANGELOG.md)
+        env:
+          VERSION: ${{ needs.versao.outputs.version }}
         run: |
           python - <<'PY'
           import os, re
-          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          tag = os.environ["VERSION"]
           text = open("CHANGELOG.md", encoding="utf-8").read()
           m = re.search(rf"## \[?{re.escape(tag)}\]?.*?\n(.*?)(?=\n## |\Z)", text, re.S)
           body = (m.group(1).strip() if m else "Nova versão do Recovery Free.")
@@ -73,6 +100,9 @@ jobs:
           PY
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ needs.versao.outputs.version }}
+          name: Recovery Free ${{ needs.versao.outputs.version }}
+          target_commitish: ${{ github.sha }}
           files: artefatos/*
           body_path: notas.md
           make_latest: true
