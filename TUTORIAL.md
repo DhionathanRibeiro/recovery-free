@@ -12,6 +12,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/DhionathanRibeiro/recovery-free/blob/claude/busy-carson-oicu1q/docs/video/fenec-recovery-tutorial.mp4"><img src="docs/video/capa-play.webp" width="860" alt="Assista ao vídeo de instrução"></a><br>
+  <sub>▶️ <a href="https://github.com/DhionathanRibeiro/recovery-free/blob/claude/busy-carson-oicu1q/docs/video/fenec-recovery-tutorial.mp4"><b>Vídeo de instrução</b></a> (1 min) · <a href="docs/video/fenec-recovery-tutorial-vertical.mp4">vertical</a></sub>
+</p>
+
+<p align="center">
   <img src="docs/img/tutorial/tour.webp" width="860" alt="Tour animado pelo Fenec Recovery">
 </p>
 

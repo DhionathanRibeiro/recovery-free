@@ -19,6 +19,7 @@ Todas as mudanças importantes do Fenec Recovery ficam registradas aqui.
 - No executável sem console, mensagens internas não derrubam mais o app.
 
 ### Tutorial
+- **Vídeo de instrução** de 1 minuto, feito com Remotion sobre as telas reais do app (horizontal e vertical para celular), no README, no tutorial e no site. O projeto do vídeo fica em `video/`.
 - Novo **[tutorial ilustrado](TUTORIAL.md)**: cada tela com marcadores numerados, tour animado, atalhos e “se algo der errado”.
 - Capturas de tela atualizadas no README e no site, que também ganhou uma seção de tutorial.
 

@@ -28,6 +28,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/DhionathanRibeiro/recovery-free/blob/claude/busy-carson-oicu1q/docs/video/fenec-recovery-tutorial.mp4"><img src="docs/video/capa-play.webp" width="860" alt="Assista ao vídeo de instrução do Fenec Recovery"></a><br>
+  <sub>▶️ <a href="https://github.com/DhionathanRibeiro/recovery-free/blob/claude/busy-carson-oicu1q/docs/video/fenec-recovery-tutorial.mp4"><b>Assista ao vídeo de instrução</b></a> (1 min) · <a href="docs/video/fenec-recovery-tutorial-vertical.mp4">versão vertical para celular</a></sub>
+</p>
+
+<p align="center">
   <a href="TUTORIAL.md"><img src="docs/img/tutorial/tour.webp" width="860" alt="Tour animado: escolher o cartão, procurar, escolher os arquivos, salvar e reparar"></a><br>
   <sub>Tour pela interface — veja o <a href="TUTORIAL.md"><b>tutorial completo com imagens</b></a>.</sub>
 </p>
