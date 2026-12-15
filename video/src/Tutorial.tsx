@@ -2,6 +2,7 @@
 // Tudo é função do quadro atual (nada de Math.random ou relógio): renderizar duas vezes dá o mesmo vídeo.
 import '@fontsource-variable/inter'
 import React from 'react'
+import { Desfoque } from './Desfoque'
 import { AbsoluteFill, Audio, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
 import { FOX_VIEWBOX, MOVES, foxPath, type FoxPose } from '../../frontend/src/fox-rig'
 import {
@@ -28,7 +29,7 @@ function useVertical() {
 /** Mola a partir do instante `de` (s). */
 function useMola(de: number, cfg: { damping?: number; stiffness?: number; mass?: number } = {}) {
   const frame = useCurrentFrame()
-  return spring({ frame: frame - Math.round(de * FPS), fps: FPS, config: { damping: 14, stiffness: 120, ...cfg } })
+  return spring({ frame: frame - de * FPS, fps: FPS, config: { damping: 14, stiffness: 120, ...cfg } })
 }
 
 // ── Raposa (o mesmo esqueleto do app: as orelhas dobram de verdade) ──────────────
@@ -273,7 +274,7 @@ function Marcas({ t, ate }: { t: number; ate: number }) {
     <>
       {MARCAS.filter((m) => t >= m.t).map((m) => {
         const [x, y] = ponto(m.alvo)
-        const k = spring({ frame: Math.round((t - m.t) * FPS), fps: FPS, config: { damping: 10, stiffness: 220 } })
+        const k = spring({ frame: (t - m.t) * FPS, fps: FPS, config: { damping: 10, stiffness: 220 } })
         return (
           <div key={m.t} style={{ position: 'absolute', left: x - 11, top: y - 11, width: 22, height: 22, borderRadius: 11, background: LARANJA, display: 'grid', placeItems: 'center', transform: `scale(${k})`, boxShadow: '0 0 0 3px rgba(255,138,61,.3)' }}>
             <svg width="13" height="13" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#1a0f07" strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -353,7 +354,7 @@ function Legenda() {
   const v = useVertical()
   const l = LEGENDAS.find((x) => t >= x.de - 0.05 && t < x.ate + 0.25)
   if (!l) return null
-  const k = spring({ frame: Math.round((t - l.de) * FPS), fps: FPS, config: { damping: 15, stiffness: 160 } })
+  const k = spring({ frame: (t - l.de) * FPS, fps: FPS, config: { damping: 15, stiffness: 160 } })
   const fora = sai(t, l.ate - 0.05, 0.25)
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: v ? 250 : 64, display: 'flex', justifyContent: 'center', fontFamily: FONTE, opacity: Math.min(1, k * 1.3) * fora }}>
@@ -421,18 +422,24 @@ function Final() {
   )
 }
 
-export const Tutorial: React.FC = () => {
+/** desfoque: amostras do desfoque de movimento (0 desliga; útil para prévias rápidas). */
+export const Tutorial: React.FC<{ desfoque?: number }> = ({ desfoque = 10 }) => {
   return (
     <AbsoluteFill style={{ background: '#0b0b0d' }}>
-      <Fundo />
-      <Abertura />
-      <Regras />
-      <Janela />
-      <Confete />
-      <Selo />
-      <Legenda />
-      <CartaoCapitulo />
-      <Final />
+      <Desfoque amostras={desfoque}>
+        <AbsoluteFill style={{ background: '#0b0b0d' }}>
+          <Fundo />
+          <Abertura />
+          <Regras />
+          <Janela />
+          <Confete />
+          <Selo />
+          <Legenda />
+          <CartaoCapitulo />
+          <Final />
+        </AbsoluteFill>
+      </Desfoque>
+      {/* fora do desfoque, senão o som tocaria uma vez por amostra */}
       <Audio src={staticFile('trilha.wav')} />
     </AbsoluteFill>
   )

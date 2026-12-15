@@ -34,6 +34,7 @@ scripts/capturas.mjs fotografa a interface real com o Playwright
 scripts/trilha.mts   trilha original sintetizada (pads, pulso, arpejo, cliques e sininhos no tempo do roteiro)
 ```
 
+- **Desfoque de movimento** (`src/Desfoque.tsx`): cada quadro é a média de 10 instantes com o obturador a 180°, como numa câmera de cinema. Para prévias rápidas, desligue com `--props='{"desfoque":0}'`.
 - A raposa é a mesma do app (`frontend/src/fox-rig.ts`): as orelhas dobram de verdade.
 - Para mudar um texto ou um tempo, edite `src/roteiro.ts`.
 - Rode `npm run trilha` de novo quando mudar tempos: os sons seguem o roteiro.
