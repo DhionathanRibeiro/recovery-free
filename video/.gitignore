@@ -1,0 +1,5 @@
+node_modules/
+out/
+# gerados por "npm run preparar" (capturas da interface e trilha sintetizada)
+public/telas/
+public/trilha.wav
