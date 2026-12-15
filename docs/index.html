@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery Free — Recuperação de arquivos gratuita e de código aberto</title>
+<meta name="description" content="Recupere fotos, vídeos e documentos apagados ou corrompidos de cartões SD, pendrives, HDs e SSDs. Gratuito, sem licença, código aberto.">
+<link rel="icon" href="img/logo.svg">
+<style>
+  :root { --accent:#FF7A1A; --accent-d:#E2620A; --ink:#1D2030; --muted:#6B7083; --sand:#F7F5F2;
+          --line:#E9E4DD; --dark:#16181F; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--sand); }
+  a { color:var(--accent-d); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  header { background:var(--dark); color:#fff; }
+  nav { display:flex; align-items:center; gap:14px; padding:18px 0; }
+  nav img { width:40px; height:40px; }
+  nav b { font-size:20px; }
+  nav .sp { flex:1; }
+  nav a { color:#C9CED9; text-decoration:none; margin-left:18px; font-size:15px; }
+  nav a:hover { color:#fff; }
+  .hero { display:grid; grid-template-columns: 1.05fr 1fr; gap:40px; align-items:center; padding:56px 0 72px; }
+  .hero h1 { font-size:46px; line-height:1.1; margin:0 0 18px; letter-spacing:-.5px; }
+  .hero h1 span { color:var(--accent); }
+  .hero p { color:#C9CED9; font-size:18px; margin:0 0 28px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:650;
+         padding:14px 26px; border-radius:12px; margin:0 10px 10px 0; }
+  .btn:hover { background:var(--accent-d); }
+  .btn.ghost { background:transparent; border:1.5px solid #3A3F50; color:#fff; }
+  .hero img { width:100%; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+  .small { font-size:13.5px; color:#8E94A6; }
+  section { padding:64px 0; }
+  h2 { font-size:32px; margin:0 0 10px; letter-spacing:-.3px; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 32px; max-width:760px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
+  .card h3 { margin:6px 0 6px; font-size:19px; }
+  .card p, .card li { color:var(--muted); margin:0; }
+  .ico { font-size:30px; }
+  .steps { counter-reset:s; display:grid; gap:18px; }
+  .step { display:grid; grid-template-columns:56px 1fr; gap:16px; background:#fff; border:1px solid var(--line);
+          border-radius:16px; padding:20px; }
+  .step:before { counter-increment:s; content:counter(s); width:44px; height:44px; border-radius:50%;
+          background:var(--accent); color:#fff; font-weight:700; font-size:20px; display:grid; place-items:center; }
+  .step h3 { margin:0 0 4px; }
+  .step p { margin:0; color:var(--muted); }
+  .shots { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .shots figure { margin:0; }
+  .shots img { width:100%; border-radius:12px; border:1px solid var(--line); }
+  figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+  .rules { background:#FFF1E6; border:1px solid #FFD8B8; border-radius:16px; padding:22px 26px; color:#6A3A12; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#FBFAF8; color:var(--muted); font-size:14px; }
+  .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .dl .card { text-align:center; }
+  .dl .btn { margin-top:12px; }
+  footer { background:var(--dark); color:#8E94A6; padding:32px 0; font-size:14px; }
+  footer a { color:#C9CED9; }
+  @media (max-width: 860px) { .hero, .grid3, .shots, .dl { grid-template-columns:1fr; } .hero h1 { font-size:36px; } nav a { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <img src="img/logo.svg" alt=""><b>Recovery Free</b><span class="sp"></span>
+      <a href="#recursos">Recursos</a><a href="#como-usar">Como usar</a><a href="#reparo">Reparo</a>
+      <a href="#download">Download</a><a href="https://github.com/DhionathanRibeiro/recovery-free">GitHub</a>
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>Seus arquivos de volta. <span>De graça.</span></h1>
+        <p>Recupere fotos, vídeos e documentos apagados, formatados ou corrompidos de <b>cartões SD</b>,
+          pendrives, HDs e SSDs — e conserte arquivos que não abrem. Sem licença de R$ 500, sem limite, sem pegadinha.</p>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest">⬇ Baixar grátis</a>
+        <a class="btn ghost" href="#como-usar">Ver como funciona</a>
+        <div class="small">Windows · macOS · Linux — código aberto (GPL-3.0) — funciona 100% offline</div>
+      </div>
+      <img src="img/resultados.png" alt="Tela de resultados do Recovery Free">
+    </div>
+  </div>
+</header>
+
+<section id="recursos">
+  <div class="wrap">
+    <h2>Tudo o que um programa pago faz</h2>
+    <p class="lead">Um motor de recuperação completo, escrito do zero e aberto para qualquer um conferir.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">🗂️</div><h3>Verificação rápida</h3>
+        <p>Lê FAT32, exFAT e NTFS e encontra arquivos apagados com o <b>nome e a pasta originais</b>.</p></div>
+      <div class="card"><div class="ico">🔍</div><h3>Verificação profunda</h3>
+        <p>Procura mais de 40 formatos pela assinatura — funciona até em cartão <b>formatado</b> ou “RAW”.</p></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Reparo de arquivos</h3>
+        <p>Conserta fotos JPEG/PNG, vídeos MP4/MOV interrompidos, Word/Excel/PowerPoint e PDF corrompidos.</p></div>
+      <div class="card"><div class="ico">📷</div><h3>Fotos RAW</h3>
+        <p>CR2, CR3, NEF, ARW, DNG, ORF, RW2 — feito para fotógrafos que perderam um cartão inteiro.</p></div>
+      <div class="card"><div class="ico">💽</div><h3>Imagem de disco</h3>
+        <p>Cartão com defeito? Copie tudo uma vez e recupere a partir da cópia, com segurança.</p></div>
+      <div class="card"><div class="ico">🔒</div><h3>Seguro e privado</h3>
+        <p>Somente leitura: nunca grava no cartão. Nada é enviado para a internet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como-usar" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Como usar, passo a passo</h2>
+    <p class="lead">O programa mostra em cada etapa o que está acontecendo. São só quatro passos:</p>
+    <div class="rules"><b>Antes de tudo:</b> pare de usar o cartão, <b>não formate</b> (mesmo que o Windows peça) e
+      salve os arquivos recuperados em <b>outro disco</b>.</div>
+    <div class="steps" style="margin-top:22px">
+      <div class="step"><div><h3>Escolha o local</h3><p>Conecte o cartão SD/pendrive/HD e selecione-o na lista. Deixe a verificação profunda marcada.</p></div></div>
+      <div class="step"><div><h3>Verificação</h3><p>A verificação rápida lê o índice do cartão; a profunda varre setor por setor procurando arquivos. Você acompanha tudo e pode parar quando quiser.</p></div></div>
+      <div class="step"><div><h3>Resultados</h3><p>Filtre por apagados, tipo ou pasta, veja a prévia das fotos e marque o que deseja. Cada arquivo mostra a chance de recuperação.</p></div></div>
+      <div class="step"><div><h3>Salvar</h3><p>Escolha uma pasta em outro disco. Pronto! Algum arquivo não abre? Use “Reparar arquivos”.</p></div></div>
+    </div>
+    <div class="shots" style="margin-top:30px">
+      <figure><img src="img/escolher-local.png" alt=""><figcaption>Etapa 1 — escolha do cartão ou disco</figcaption></figure>
+      <figure><img src="img/inicio.png" alt=""><figcaption>Tela inicial</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reparo">
+  <div class="wrap">
+    <h2>Arquivo corrompido? Ele conserta.</h2>
+    <p class="lead">Diagnóstico explicado em português e reparo sem tocar no arquivo original.</p>
+    <img src="img/reparar.png" alt="Tela de reparo" style="width:100%;border-radius:14px;border:1px solid var(--line)">
+    <table style="margin-top:24px">
+      <tr><th>Formato</th><th>O que é consertado</th></tr>
+      <tr><td><b>JPEG</b></td><td>Lixo antes/depois, segmentos corrompidos, foto cortada, cabeçalho destruído (com foto de referência), extração de miniaturas embutidas</td></tr>
+      <tr><td><b>MP4 / MOV</b></td><td>Gravação interrompida (câmera desligou, bateria acabou) — índice reconstruído com um vídeo de referência (H.264/H.265); tamanhos de blocos errados</td></tr>
+      <tr><td><b>DOCX / XLSX / PPTX / ODT / ZIP</b></td><td>Pacote reconstruído com tudo que está íntegro; texto cortado fechado; texto exportado em .txt</td></tr>
+      <tr><td><b>PDF</b></td><td>Índice (xref) reconstruído, lixo e objetos incompletos removidos</td></tr>
+      <tr><td><b>PNG / GIF</b></td><td>Assinatura e CRC, imagem cortada (linhas válidas reconstruídas), animação cortada</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="download" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="lead">Sempre gratuito. As versões novas são publicadas automaticamente a cada atualização.</p>
+    <div class="dl">
+      <div class="card"><div class="ico">🪟</div><h3>Windows 10/11</h3><p>Abra e permita como Administrador.</p>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-Windows.exe">Baixar .exe</a></div>
+      <div class="card"><div class="ico">🍎</div><h3>macOS</h3><p>Botão direito → Abrir.</p>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-macOS.zip">Baixar .zip</a></div>
+      <div class="card"><div class="ico">🐧</div><h3>Linux</h3><p>Execute com <code>sudo -E</code>.</p>
+        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-Linux">Baixar</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Recovery Free — software livre sob licença GPL-3.0. Feito para ajudar quem não pode pagar por uma licença.
+    · <a href="https://github.com/DhionathanRibeiro/recovery-free">Código-fonte</a>
+    · <a href="https://github.com/DhionathanRibeiro/recovery-free/issues">Reportar problema</a>
+  </div>
+</footer>
+</body>
+</html>

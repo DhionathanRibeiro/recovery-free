@@ -1,0 +1,78 @@
+name: Gerar executáveis e publicar versão
+
+# Ao criar uma tag "v1.2.3" os executáveis de Windows, macOS e Linux são
+# gerados e publicados automaticamente na página de Releases do GitHub.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Executável ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: Windows
+          - os: macos-latest
+            name: macOS
+          - os: ubuntu-22.04
+            name: Linux
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: python -m pip install --upgrade pip -r requirements.txt pyinstaller
+      - name: Gerar executável
+        run: python packaging/build.py
+      - name: Empacotar (Windows)
+        if: runner.os == 'Windows'
+        run: Copy-Item dist/RecoveryFree.exe RecoveryFree-Windows.exe
+      - name: Empacotar (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/RecoveryFree.app RecoveryFree-macOS.zip
+      - name: Empacotar (Linux)
+        if: runner.os == 'Linux'
+        run: cp dist/RecoveryFree RecoveryFree-Linux && chmod +x RecoveryFree-Linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RecoveryFree-${{ matrix.name }}
+          path: RecoveryFree-*
+          if-no-files-found: error
+
+  release:
+    name: Publicar Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artefatos
+          merge-multiple: true
+      - name: Notas da versão (a partir do CHANGELOG.md)
+        run: |
+          python - <<'PY'
+          import os, re
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          text = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"## \[?{re.escape(tag)}\]?.*?\n(.*?)(?=\n## |\Z)", text, re.S)
+          body = (m.group(1).strip() if m else "Nova versão do Recovery Free.")
+          body += "\n\n### Downloads\n- **Windows**: `RecoveryFree-Windows.exe` (abra e permita como Administrador)\n"
+          body += "- **macOS**: `RecoveryFree-macOS.zip`\n- **Linux**: `RecoveryFree-Linux` (execute com `sudo`)\n"
+          open("notas.md", "w", encoding="utf-8").write(body)
+          PY
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artefatos/*
+          body_path: notas.md
+          make_latest: true

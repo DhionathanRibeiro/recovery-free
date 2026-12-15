@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "recoveryfree"
+dynamic = ["version"]
+description = "Recuperação e reparo de arquivos gratuito e de código aberto (cartões SD, pendrives, HDs e SSDs)"
+readme = "README.md"
+license = { text = "GPL-3.0-only" }
+requires-python = ">=3.9"
+authors = [{ name = "Recovery Free contributors" }]
+keywords = ["data recovery", "recuperação de dados", "sd card", "file carving", "photo repair", "undelete"]
+dependencies = ["PySide6>=6.5", "Pillow>=9"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Topic :: System :: Recovery Tools",
+  "Natural Language :: Portuguese (Brazilian)",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyinstaller"]
+
+[project.scripts]
+recoveryfree = "recoveryfree.__main__:main"
+
+[project.gui-scripts]
+recoveryfree-gui = "recoveryfree.gui.app:run"
+
+[project.urls]
+Homepage = "https://github.com/DhionathanRibeiro/recovery-free"
+
+[tool.setuptools.dynamic]
+version = { attr = "recoveryfree.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
