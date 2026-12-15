@@ -11,7 +11,13 @@ license = { text = "GPL-3.0-only" }
 requires-python = ">=3.9"
 authors = [{ name = "Recovery Free contributors" }]
 keywords = ["data recovery", "recuperação de dados", "sd card", "file carving", "photo repair", "undelete"]
-dependencies = ["PySide6>=6.5", "Pillow>=9"]
+dependencies = [
+  "pywebview>=5.3",
+  "Pillow>=9",
+  # no Linux a janela usa o Qt WebEngine (Windows e macOS usam o navegador embutido do sistema)
+  "PySide6>=6.5; sys_platform == 'linux'",
+  "qtpy>=2; sys_platform == 'linux'",
+]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: Microsoft :: Windows",
@@ -38,6 +44,10 @@ version = { attr = "recoveryfree.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# a interface já construída (frontend/ → src/recoveryfree/gui/web) vai junto no pacote
+[tool.setuptools.package-data]
+recoveryfree = ["gui/web/*", "gui/web/assets/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

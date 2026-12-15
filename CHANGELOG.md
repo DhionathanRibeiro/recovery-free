@@ -2,6 +2,32 @@
 
 Todas as mudanças importantes do Recovery Free ficam registradas aqui.
 
+## [1.1.0] — 2026-12-15
+
+Interface completamente nova, com a identidade visual do **Fenec Download**. 🦊
+
+### Interface
+- Nova interface (React + Tailwind) aberta numa janela nativa: Edge WebView2 no Windows, WebKit no macOS e Qt WebEngine no Linux.
+- **A raposa do Fenec** como mascote: mexe as orelhas, “fareja” durante a busca (com anéis animados) e comemora com confete quando os arquivos voltam.
+- **Passo a passo sempre à vista** (Escolher o local → Procurar → Escolher os arquivos → Salvar) e a ação principal sempre numa barra flutuante.
+- **Ilha de progresso** no topo, como a Dynamic Island: troque de aba à vontade sem perder a busca, o salvamento, o reparo ou a cópia do disco.
+- Busca ao vivo: porcentagem grande, tempo restante, contadores por tipo e os arquivos que “acabaram de aparecer”.
+- Resultados com **miniaturas das fotos**, grade ou lista, prévia grande (fotos, RAW, textos e documentos do Office), filtros por situação/tipo/pasta, busca e ordenação — rolagem virtual, fluida mesmo com centenas de milhares de arquivos.
+- Salvar em uma folha de vidro com **alerta vermelho** se o destino estiver no mesmo dispositivo da origem.
+- Reparo com **arrastar e soltar** em qualquer lugar da janela, diagnóstico por arquivo, referência por arquivo, “Abrir” e “Mostrar na pasta” no resultado.
+- Imagem do disco com velocidade, tempo restante e setores ruins ao vivo, e o botão **Recuperar a partir da imagem**.
+- Ajuda reescrita: guias por situação, glossário, perguntas frequentes e atalhos.
+- **Tema escuro e claro**, atalhos de teclado (Ctrl+1…4, Enter, Ctrl+F, Ctrl+A, Espaço, setas), foco visível, leitores de tela e respeito a “reduzir movimento”.
+- Mensagens de erro em português claro (ex.: falta de permissão de administrador, com botão para reabrir como administrador no Windows).
+- Novo ícone do app (a raposa do Fenec).
+
+### Site
+- Página do projeto com o novo visual e uma **demonstração interativa** da interface, que roda no navegador com dados de exemplo.
+
+### Por dentro
+- Ponte Python ↔ interface (`gui/bridge.py`) com eventos agrupados e testes automáticos do caminho completo (verificar → prévia → salvar → reparar → imagem).
+- O CI agora constrói a interface, confere os tipos e abre a janela de verdade num teste de fumaça.
+
 ## [1.0.0] — 2026-12-15
 
 Primeira versão pública. 🎉

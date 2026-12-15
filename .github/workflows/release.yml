@@ -52,6 +52,14 @@ jobs:
             name: Linux
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Construir a interface
+        working-directory: frontend
+        run: npm ci && npm run build
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -94,7 +102,7 @@ jobs:
           text = open("CHANGELOG.md", encoding="utf-8").read()
           m = re.search(rf"## \[?{re.escape(tag)}\]?.*?\n(.*?)(?=\n## |\Z)", text, re.S)
           body = (m.group(1).strip() if m else "Nova versão do Recovery Free.")
-          body += "\n\n### Downloads\n- **Windows**: `RecoveryFree-Windows.exe` (abra e permita como Administrador)\n"
+          body += "\n\n### Downloads\n- **Windows**: `RecoveryFree-Windows.exe` (abra e permita como Administrador; usa o Edge WebView2, que já vem no Windows 10 e 11)\n"
           body += "- **macOS**: `RecoveryFree-macOS.zip`\n- **Linux**: `RecoveryFree-Linux` (execute com `sudo`)\n"
           open("notas.md", "w", encoding="utf-8").write(body)
           PY

@@ -1,134 +1,153 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recovery Free — Recuperação de arquivos gratuita e de código aberto</title>
-<meta name="description" content="Recupere fotos, vídeos e documentos apagados ou corrompidos de cartões SD, pendrives, HDs e SSDs. Gratuito, sem licença, código aberto.">
+<title>Recovery Free — recupere seus arquivos de graça</title>
+<meta name="description" content="Recupere fotos, vídeos e documentos apagados ou corrompidos de cartões SD, pendrives, HDs e SSDs. Gratuito e de código aberto.">
 <link rel="icon" href="img/logo.svg">
+<meta property="og:image" content="img/inicio.webp">
 <style>
-  :root { --accent:#FF7A1A; --accent-d:#E2620A; --ink:#1D2030; --muted:#6B7083; --sand:#F7F5F2;
-          --line:#E9E4DD; --dark:#16181F; }
+  :root { --bg:#111113; --surface:#1c1c1e; --fg:#f5f5f7; --fg2:#a1a1a6; --fg3:#6e6e73; --line:rgba(255,255,255,.08);
+          --fenec:#ff8a3d; --fenec2:#ffb36b; --ease:cubic-bezier(.23,1,.32,1); }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 "Segoe UI", Inter, system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--sand); }
-  a { color:var(--accent-d); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  header { background:var(--dark); color:#fff; }
-  nav { display:flex; align-items:center; gap:14px; padding:18px 0; }
-  nav img { width:40px; height:40px; }
-  nav b { font-size:20px; }
-  nav .sp { flex:1; }
-  nav a { color:#C9CED9; text-decoration:none; margin-left:18px; font-size:15px; }
-  nav a:hover { color:#fff; }
-  .hero { display:grid; grid-template-columns: 1.05fr 1fr; gap:40px; align-items:center; padding:56px 0 72px; }
-  .hero h1 { font-size:46px; line-height:1.1; margin:0 0 18px; letter-spacing:-.5px; }
-  .hero h1 span { color:var(--accent); }
-  .hero p { color:#C9CED9; font-size:18px; margin:0 0 28px; }
-  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; font-weight:650;
-         padding:14px 26px; border-radius:12px; margin:0 10px 10px 0; }
-  .btn:hover { background:var(--accent-d); }
-  .btn.ghost { background:transparent; border:1.5px solid #3A3F50; color:#fff; }
-  .hero img { width:100%; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.45); }
-  .small { font-size:13.5px; color:#8E94A6; }
-  section { padding:64px 0; }
-  h2 { font-size:32px; margin:0 0 10px; letter-spacing:-.3px; }
-  .lead { color:var(--muted); font-size:18px; margin:0 0 32px; max-width:760px; }
-  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px; }
-  .card h3 { margin:6px 0 6px; font-size:19px; }
-  .card p, .card li { color:var(--muted); margin:0; }
-  .ico { font-size:30px; }
-  .steps { counter-reset:s; display:grid; gap:18px; }
-  .step { display:grid; grid-template-columns:56px 1fr; gap:16px; background:#fff; border:1px solid var(--line);
-          border-radius:16px; padding:20px; }
-  .step:before { counter-increment:s; content:counter(s); width:44px; height:44px; border-radius:50%;
-          background:var(--accent); color:#fff; font-weight:700; font-size:20px; display:grid; place-items:center; }
-  .step h3 { margin:0 0 4px; }
-  .step p { margin:0; color:var(--muted); }
-  .shots { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-  .shots figure { margin:0; }
-  .shots img { width:100%; border-radius:12px; border:1px solid var(--line); }
-  figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
-  .rules { background:#FFF1E6; border:1px solid #FFD8B8; border-radius:16px; padding:22px 26px; color:#6A3A12; }
-  table { width:100%; border-collapse:collapse; background:#fff; border-radius:14px; overflow:hidden; border:1px solid var(--line); }
-  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:#FBFAF8; color:var(--muted); font-size:14px; }
-  .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-  .dl .card { text-align:center; }
-  .dl .btn { margin-top:12px; }
-  footer { background:var(--dark); color:#8E94A6; padding:32px 0; font-size:14px; }
-  footer a { color:#C9CED9; }
-  @media (max-width: 860px) { .hero, .grid3, .shots, .dl { grid-template-columns:1fr; } .hero h1 { font-size:36px; } nav a { display:none; } }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 Inter,"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+  .grad { background:linear-gradient(90deg,var(--fenec2),#ff7a2f); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  nav { position:sticky; top:12px; z-index:10; margin:12px auto 0; max-width:1140px; padding:0 24px; }
+  nav .bar { display:flex; align-items:center; gap:22px; padding:10px 12px 10px 18px; border-radius:999px; background:rgba(36,36,40,.6);
+             backdrop-filter:blur(22px) saturate(180%); -webkit-backdrop-filter:blur(22px) saturate(180%); border:1px solid rgba(255,255,255,.1); }
+  nav img { width:26px; } nav b { font-size:15px; } nav .sp { flex:1; }
+  nav a { text-decoration:none; color:var(--fg2); font-size:14px; font-weight:500; } nav a:hover { color:var(--fg); }
+  .btn { display:inline-flex; align-items:center; gap:8px; height:46px; padding:0 24px; border-radius:999px; font-weight:650; text-decoration:none;
+         background:linear-gradient(#ff9a52,#ff7a2f); color:#1a0d04 !important; box-shadow:0 8px 28px rgba(255,122,47,.4),inset 0 1px 0 rgba(255,255,255,.3);
+         transition:transform .2s var(--ease), box-shadow .2s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(255,122,47,.55),inset 0 1px 0 rgba(255,255,255,.3); }
+  .btn.ghost { background:rgba(118,118,128,.24); color:var(--fg) !important; box-shadow:none; }
+  nav .btn { height:36px; padding:0 16px; font-size:14px; }
+  .hero { position:relative; overflow:hidden; text-align:center; padding:84px 0 0; }
+  .hero .sun { position:absolute; left:50%; top:120px; width:760px; height:760px; margin-left:-380px; border-radius:50%;
+               background:radial-gradient(closest-side,rgba(255,138,61,.24),transparent 72%); animation:breathe 7s ease-in-out infinite; pointer-events:none; }
+  @keyframes breathe { 50% { transform:scale(1.07); opacity:.85; } }
+  .hero .fox { width:96px; filter:drop-shadow(0 18px 30px rgba(255,122,47,.35)); animation:float 5s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-8px); } }
+  .hero h1 { font-size:64px; line-height:1.03; letter-spacing:-.035em; margin:22px 0 16px; font-weight:750; }
+  .hero p.sub { font-size:19px; color:var(--fg2); max-width:660px; margin:0 auto 30px; }
+  .hero .ctas { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .hero .small { margin-top:16px; color:var(--fg3); font-size:13.5px; }
+  .shot { position:relative; margin:60px auto 0; max-width:1100px; border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.1);
+          box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,138,61,.08); }
+  .shot img { display:block; width:100%; }
+  section { padding:100px 0; }
+  h2 { font-size:42px; letter-spacing:-.03em; line-height:1.1; margin:0 0 12px; font-weight:750; }
+  .lead { color:var(--fg2); font-size:18px; margin:0 0 40px; max-width:680px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:24px; transition:transform .3s var(--ease), border-color .3s, opacity .7s var(--ease); }
+  .card:hover { transform:translateY(-3px); border-color:rgba(255,138,61,.35); }
+  .card .ico { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:rgba(255,138,61,.16); font-size:21px; margin-bottom:14px; }
+  .card h3 { margin:0 0 6px; font-size:17px; } .card p { margin:0; color:var(--fg2); font-size:14.5px; }
+  .demo { border-radius:24px; overflow:hidden; border:1px solid rgba(255,255,255,.1); box-shadow:0 30px 90px rgba(0,0,0,.5); background:#111113; }
+  .demo .chrome { display:flex; gap:7px; padding:12px 16px; background:#1c1c1e; border-bottom:1px solid var(--line); align-items:center; }
+  .demo .chrome i { width:11px; height:11px; border-radius:50%; background:#3a3a3e; } .demo .chrome span { margin-left:10px; font-size:12.5px; color:var(--fg3); }
+  .demo iframe { display:block; width:100%; height:760px; border:0; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:s; }
+  .step { counter-increment:s; } .step::before { content:counter(s); display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+          background:var(--fenec); color:#1a0d04; font-weight:800; font-size:14px; margin-bottom:12px; }
+  .rules { background:rgba(255,196,77,.1); border-radius:18px; padding:16px 20px; color:var(--fg2); margin-bottom:22px; }
+  .rules b { color:var(--fg); }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:28px; }
+  figure { margin:0; } figure img { width:100%; border-radius:18px; border:1px solid var(--line); display:block; }
+  figcaption { color:var(--fg3); font-size:13.5px; margin-top:8px; text-align:center; }
+  table { width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-top:24px; }
+  td,th { padding:14px 18px; text-align:left; border-bottom:1px solid var(--line); font-size:14.5px; vertical-align:top; }
+  tr:last-child td { border-bottom:0; } th { color:var(--fg3); font-size:12px; text-transform:uppercase; letter-spacing:.06em; } td { color:var(--fg2); } td b { color:var(--fg); }
+  .dl { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; } .dl .btn { margin-top:16px; height:40px; font-size:14px; }
+  footer { padding:44px 0 60px; color:var(--fg3); font-size:14px; border-top:1px solid var(--line); }
+  footer a { color:var(--fg2); }
+  .reveal { opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity:1; transform:none; }
+  @media (max-width: 900px) { .grid3,.steps,.dl,.pair { grid-template-columns:1fr; } .hero h1 { font-size:42px; } nav a:not(.btn) { display:none; } .demo iframe { height:640px; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } .reveal { opacity:1; transform:none; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <nav>
-      <img src="img/logo.svg" alt=""><b>Recovery Free</b><span class="sp"></span>
-      <a href="#recursos">Recursos</a><a href="#como-usar">Como usar</a><a href="#reparo">Reparo</a>
-      <a href="#download">Download</a><a href="https://github.com/DhionathanRibeiro/recovery-free">GitHub</a>
-    </nav>
-    <div class="hero">
-      <div>
-        <h1>Seus arquivos de volta. <span>De graça.</span></h1>
-        <p>Recupere fotos, vídeos e documentos apagados, formatados ou corrompidos de <b>cartões SD</b>,
-          pendrives, HDs e SSDs — e conserte arquivos que não abrem. Sem licença de R$ 500, sem limite, sem pegadinha.</p>
-        <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest">⬇ Baixar grátis</a>
-        <a class="btn ghost" href="#como-usar">Ver como funciona</a>
-        <div class="small">Windows · macOS · Linux — código aberto (GPL-3.0) — funciona 100% offline</div>
-      </div>
-      <img src="img/resultados.png" alt="Tela de resultados do Recovery Free">
+<nav>
+  <div class="bar">
+    <img src="img/logo.svg" alt=""><b>Recovery <span class="grad">Free</span></b><span class="sp"></span>
+    <a href="#demo">Experimente</a><a href="#como-usar">Como usar</a><a href="#reparo">Reparo</a>
+    <a href="https://github.com/DhionathanRibeiro/recovery-free">GitHub</a>
+    <a class="btn" href="#download">Baixar grátis</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="wrap" style="position:relative">
+    <img class="fox" src="img/logo.svg" alt="">
+    <h1>Seus arquivos ainda estão aí.<br><span class="grad">Vamos buscá-los.</span></h1>
+    <p class="sub">Recupere fotos, vídeos e documentos apagados, formatados ou corrompidos de <b>cartões SD</b>, pendrives, HDs e SSDs —
+      e conserte arquivos que não abrem. Sem licença de R$ 500, sem limite, sem pegadinha.</p>
+    <div class="ctas">
+      <a class="btn" href="#download">⬇ Baixar grátis</a>
+      <a class="btn ghost" href="#demo">▶ Experimentar no navegador</a>
     </div>
+    <div class="small">Windows · macOS · Linux — código aberto (GPL-3.0) — funciona 100% offline</div>
+    <div class="shot reveal"><img src="img/resultados.webp" alt="Resultados com miniaturas das fotos encontradas"></div>
   </div>
 </header>
 
 <section id="recursos">
   <div class="wrap">
-    <h2>Tudo o que um programa pago faz</h2>
-    <p class="lead">Um motor de recuperação completo, escrito do zero e aberto para qualquer um conferir.</p>
+    <h2 class="reveal">Tudo o que um programa pago faz.<br><span class="grad">E ainda é bonito.</span></h2>
+    <p class="lead reveal">Um motor de recuperação completo, escrito do zero e aberto para qualquer um conferir — com uma interface feita para quem está nervoso por ter perdido as fotos.</p>
     <div class="grid3">
-      <div class="card"><div class="ico">🗂️</div><h3>Verificação rápida</h3>
-        <p>Lê FAT32, exFAT e NTFS e encontra arquivos apagados com o <b>nome e a pasta originais</b>.</p></div>
-      <div class="card"><div class="ico">🔍</div><h3>Verificação profunda</h3>
-        <p>Procura mais de 40 formatos pela assinatura — funciona até em cartão <b>formatado</b> ou “RAW”.</p></div>
-      <div class="card"><div class="ico">🛠️</div><h3>Reparo de arquivos</h3>
-        <p>Conserta fotos JPEG/PNG, vídeos MP4/MOV interrompidos, Word/Excel/PowerPoint e PDF corrompidos.</p></div>
-      <div class="card"><div class="ico">📷</div><h3>Fotos RAW</h3>
-        <p>CR2, CR3, NEF, ARW, DNG, ORF, RW2 — feito para fotógrafos que perderam um cartão inteiro.</p></div>
-      <div class="card"><div class="ico">💽</div><h3>Imagem de disco</h3>
-        <p>Cartão com defeito? Copie tudo uma vez e recupere a partir da cópia, com segurança.</p></div>
-      <div class="card"><div class="ico">🔒</div><h3>Seguro e privado</h3>
-        <p>Somente leitura: nunca grava no cartão. Nada é enviado para a internet.</p></div>
+      <div class="card reveal"><div class="ico">🗂️</div><h3>Verificação rápida</h3><p>Lê FAT32, exFAT e NTFS e encontra arquivos apagados com o <b>nome e a pasta originais</b>.</p></div>
+      <div class="card reveal"><div class="ico">🦊</div><h3>Verificação profunda</h3><p>A raposa fareja mais de 40 formatos pela assinatura — funciona até em cartão <b>formatado</b> ou “RAW”.</p></div>
+      <div class="card reveal"><div class="ico">🛠️</div><h3>Reparo de arquivos</h3><p>Conserta fotos JPEG/PNG, vídeos MP4/MOV interrompidos, Word/Excel/PowerPoint e PDF corrompidos.</p></div>
+      <div class="card reveal"><div class="ico">🖼️</div><h3>Miniaturas e prévia</h3><p>Veja as fotos encontradas antes de salvar. Filtros, busca e seleção rápida — fluido com milhares de arquivos.</p></div>
+      <div class="card reveal"><div class="ico">💽</div><h3>Imagem de disco</h3><p>Cartão com defeito? Copie tudo uma vez e recupere a partir da cópia, com um clique.</p></div>
+      <div class="card reveal"><div class="ico">🔒</div><h3>Seguro e privado</h3><p>Somente leitura: nunca grava no cartão. Avisa antes de salvar no lugar errado. Nada vai para a internet.</p></div>
     </div>
   </div>
 </section>
 
-<section id="como-usar" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<section id="demo" style="padding-top:20px">
   <div class="wrap">
-    <h2>Como usar, passo a passo</h2>
-    <p class="lead">O programa mostra em cada etapa o que está acontecendo. São só quatro passos:</p>
-    <div class="rules"><b>Antes de tudo:</b> pare de usar o cartão, <b>não formate</b> (mesmo que o Windows peça) e
-      salve os arquivos recuperados em <b>outro disco</b>.</div>
-    <div class="steps" style="margin-top:22px">
-      <div class="step"><div><h3>Escolha o local</h3><p>Conecte o cartão SD/pendrive/HD e selecione-o na lista. Deixe a verificação profunda marcada.</p></div></div>
-      <div class="step"><div><h3>Verificação</h3><p>A verificação rápida lê o índice do cartão; a profunda varre setor por setor procurando arquivos. Você acompanha tudo e pode parar quando quiser.</p></div></div>
-      <div class="step"><div><h3>Resultados</h3><p>Filtre por apagados, tipo ou pasta, veja a prévia das fotos e marque o que deseja. Cada arquivo mostra a chance de recuperação.</p></div></div>
-      <div class="step"><div><h3>Salvar</h3><p>Escolha uma pasta em outro disco. Pronto! Algum arquivo não abre? Use “Reparar arquivos”.</p></div></div>
+    <h2 class="reveal">Experimente agora</h2>
+    <p class="lead reveal">Esta é a interface de verdade, rodando no navegador com um cartão de exemplo. Escolha um dispositivo, procure, marque as fotos e salve — nada é lido ou gravado no seu computador.</p>
+    <div class="demo reveal">
+      <div class="chrome"><i></i><i></i><i></i><span>Recovery Free — demonstração</span></div>
+      <iframe src="demo/index.html" title="Demonstração interativa do Recovery Free" loading="lazy"></iframe>
     </div>
-    <div class="shots" style="margin-top:30px">
-      <figure><img src="img/escolher-local.png" alt=""><figcaption>Etapa 1 — escolha do cartão ou disco</figcaption></figure>
-      <figure><img src="img/inicio.png" alt=""><figcaption>Tela inicial</figcaption></figure>
+  </div>
+</section>
+
+<section id="como-usar">
+  <div class="wrap">
+    <h2 class="reveal">Quatro passos. Sem mistério.</h2>
+    <p class="lead reveal">O app mostra em cada etapa o que está acontecendo e o que vem depois.</p>
+    <div class="rules reveal"><b>Antes de tudo:</b> pare de usar o cartão, <b>não formate</b> (mesmo que o Windows peça) e salve os arquivos recuperados em <b>outro disco</b>.</div>
+    <div class="steps">
+      <div class="step card reveal"><h3>Escolha o local</h3><p>Conecte o cartão SD, pendrive ou HD e clique nele. Deixe a verificação profunda ligada.</p></div>
+      <div class="step card reveal"><h3>Procure</h3><p>A raposa fareja o cartão e os arquivos aparecem ao vivo. Pode parar quando quiser.</p></div>
+      <div class="step card reveal"><h3>Escolha</h3><p>Veja as miniaturas, filtre por apagados, tipo ou pasta e marque o que quer de volta.</p></div>
+      <div class="step card reveal"><h3>Salve</h3><p>Escolha uma pasta em outro disco. Pronto! Algum arquivo não abre? Use “Reparar”.</p></div>
+    </div>
+    <div class="pair">
+      <figure class="reveal"><img src="img/inicio.webp" alt="" loading="lazy"><figcaption>Escolha do cartão ou disco</figcaption></figure>
+      <figure class="reveal"><img src="img/procurando.webp" alt="" loading="lazy"><figcaption>A busca, com os achados aparecendo ao vivo</figcaption></figure>
     </div>
   </div>
 </section>
 
 <section id="reparo">
   <div class="wrap">
-    <h2>Arquivo corrompido? Ele conserta.</h2>
-    <p class="lead">Diagnóstico explicado em português e reparo sem tocar no arquivo original.</p>
-    <img src="img/reparar.png" alt="Tela de reparo" style="width:100%;border-radius:14px;border:1px solid var(--line)">
-    <table style="margin-top:24px">
+    <h2 class="reveal">Arquivo corrompido? <span class="grad">A gente conserta.</span></h2>
+    <p class="lead reveal">Arraste os arquivos, veja o diagnóstico em português e receba uma cópia consertada — o original nunca é alterado.</p>
+    <figure class="reveal"><img src="img/reparar.webp" alt="Tela de reparo" loading="lazy"></figure>
+    <table class="reveal">
       <tr><th>Formato</th><th>O que é consertado</th></tr>
       <tr><td><b>JPEG</b></td><td>Lixo antes/depois, segmentos corrompidos, foto cortada, cabeçalho destruído (com foto de referência), extração de miniaturas embutidas</td></tr>
       <tr><td><b>MP4 / MOV</b></td><td>Gravação interrompida (câmera desligou, bateria acabou) — índice reconstruído com um vídeo de referência (H.264/H.265); tamanhos de blocos errados</td></tr>
@@ -136,19 +155,23 @@
       <tr><td><b>PDF</b></td><td>Índice (xref) reconstruído, lixo e objetos incompletos removidos</td></tr>
       <tr><td><b>PNG / GIF</b></td><td>Assinatura e CRC, imagem cortada (linhas válidas reconstruídas), animação cortada</td></tr>
     </table>
+    <div class="pair">
+      <figure class="reveal"><img src="img/imagem-disco.webp" alt="" loading="lazy"><figcaption>Imagem do disco para cartões com defeito físico</figcaption></figure>
+      <figure class="reveal"><img src="img/tema-claro.webp" alt="" loading="lazy"><figcaption>Tema claro e escuro</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section id="download" style="background:#fff;border-top:1px solid var(--line)">
+<section id="download">
   <div class="wrap">
-    <h2>Download</h2>
-    <p class="lead">Sempre gratuito. As versões novas são publicadas automaticamente a cada atualização.</p>
+    <h2 class="reveal">Baixe grátis. Para sempre.</h2>
+    <p class="lead reveal">As versões novas são publicadas automaticamente a cada atualização.</p>
     <div class="dl">
-      <div class="card"><div class="ico">🪟</div><h3>Windows 10/11</h3><p>Abra e permita como Administrador.</p>
+      <div class="card reveal"><div class="ico">🪟</div><h3>Windows 10/11</h3><p>Abra e permita como Administrador.</p>
         <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-Windows.exe">Baixar .exe</a></div>
-      <div class="card"><div class="ico">🍎</div><h3>macOS</h3><p>Botão direito → Abrir.</p>
+      <div class="card reveal"><div class="ico">🍎</div><h3>macOS</h3><p>Botão direito → Abrir.</p>
         <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-macOS.zip">Baixar .zip</a></div>
-      <div class="card"><div class="ico">🐧</div><h3>Linux</h3><p>Execute com <code>sudo -E</code>.</p>
+      <div class="card reveal"><div class="ico">🐧</div><h3>Linux</h3><p>Execute com <code>sudo -E</code>.</p>
         <a class="btn" href="https://github.com/DhionathanRibeiro/recovery-free/releases/latest/download/RecoveryFree-Linux">Baixar</a></div>
     </div>
   </div>
@@ -159,7 +182,12 @@
     Recovery Free — software livre sob licença GPL-3.0. Feito para ajudar quem não pode pagar por uma licença.
     · <a href="https://github.com/DhionathanRibeiro/recovery-free">Código-fonte</a>
     · <a href="https://github.com/DhionathanRibeiro/recovery-free/issues">Reportar problema</a>
+    · Identidade visual do Fenec Download 🦊
   </div>
 </footer>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.12 })
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+</script>
 </body>
 </html>

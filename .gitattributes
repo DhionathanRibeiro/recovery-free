@@ -3,3 +3,5 @@ tests/fixtures/** binary
 *.png binary
 *.ico binary
 *.icns binary
+src/recoveryfree/gui/web/** linguist-generated=true
+docs/demo/** linguist-generated=true

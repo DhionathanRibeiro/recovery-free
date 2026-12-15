@@ -14,11 +14,17 @@
   <a href="#-como-usar-passo-a-passo">Como usar</a> ·
   <a href="#-o-que-ele-faz">Recursos</a> ·
   <a href="#-perguntas-frequentes">Dúvidas</a> ·
-  <a href="CHANGELOG.md">Novidades</a>
+  <a href="CHANGELOG.md">Novidades</a> ·
+  <a href="https://dhionathanribeiro.github.io/recovery-free/demo/"><b>▶️ Experimente no navegador</b></a>
 </p>
 
 <p align="center">
-  <img src="docs/img/resultados.png" width="860" alt="Tela de resultados da recuperação">
+  <img src="docs/img/inicio.webp" width="860" alt="Tela inicial do Recovery Free: a raposa e a escolha do cartão">
+</p>
+
+<p align="center">
+  <img src="docs/img/resultados.webp" width="425" alt="Resultados com miniaturas das fotos encontradas">
+  <img src="docs/img/procurando.webp" width="425" alt="A raposa farejando o cartão durante a verificação">
 </p>
 
 ---
@@ -54,16 +60,16 @@ Vá em **[Releases](https://github.com/DhionathanRibeiro/recovery-free/releases/
 
 | | |
 |---|---|
-| **1. Escolher o local** — conecte o cartão (leitor USB) e escolha-o na lista. Deixe marcada a *verificação profunda*. | <img src="docs/img/escolher-local.png" width="420"> |
-| **2. Verificação** — a verificação rápida lê o “índice” do cartão (FAT32/exFAT/NTFS) e acha arquivos apagados com o **nome original**; a profunda varre o cartão inteiro procurando arquivos pela **assinatura** (funciona até depois de formatar). Você pode parar quando quiser. | |
-| **3. Resultados** — filtre por *Apagados*, *Por tipo* ou *Pastas*, veja a **prévia** das fotos e marque o que quer. | <img src="docs/img/resultados.png" width="420"> |
-| **4. Salvar** — escolha uma pasta em **outro disco** e clique em *Salvar arquivos*. | |
+| **1. Escolher o local** — conecte o cartão (leitor USB) e clique nele. Deixe ligada a *verificação profunda* e clique em **Procurar arquivos** (ou aperte *Enter*). | <img src="docs/img/inicio.webp" width="420"> |
+| **2. Procurar** — a raposa “fareja” o cartão: a verificação rápida lê o “índice” (FAT32/exFAT/NTFS) e acha arquivos apagados com o **nome original**; a profunda varre o cartão inteiro pela **assinatura** dos arquivos (funciona até depois de formatar). Os arquivos aparecem ao vivo. Pode parar quando quiser. | <img src="docs/img/procurando.webp" width="420"> |
+| **3. Escolher** — veja as **miniaturas** das fotos, filtre por *Apagados*, tipo ou pasta, busque pelo nome e clique para ver a **prévia**. Clique duas vezes (ou *Espaço*) para marcar. | <img src="docs/img/resultados.webp" width="420"> |
+| **4. Salvar** — escolha uma pasta em **outro disco**. Se você escolher o mesmo cartão, o app avisa em vermelho antes de qualquer estrago. | <img src="docs/img/salvar.webp" width="420"> |
 
 ### B) Consertar arquivos que não abrem (corrompidos)
 
-<img src="docs/img/reparar.png" width="860" alt="Tela de reparo">
+<img src="docs/img/reparar.webp" width="860" alt="Tela de reparo">
 
-1. Clique em **Reparar arquivos** e adicione os arquivos (ou arraste-os para a janela).
+1. Na aba **Reparar**, arraste os arquivos para a janela (ou clique para escolher).
 2. Veja o **diagnóstico**: o programa explica exatamente o que está errado em cada arquivo.
 3. Para **foto com cabeçalho destruído** ou **vídeo interrompido** (a câmera desligou/bateria acabou durante a
    gravação), escolha um **arquivo de referência**: uma foto/vídeo bom, do **mesmo aparelho**, com a **mesma
@@ -72,9 +78,26 @@ Vá em **[Releases](https://github.com/DhionathanRibeiro/recovery-free/releases/
 
 ### C) Cartão ou HD com defeito físico (lento, desconectando, com erros)
 
-Use **Imagem de disco** para copiar o dispositivo inteiro **uma única vez** para um arquivo `.img` e depois
-recupere a partir dele (*Recuperar arquivos → Abrir arquivo de imagem*). Assim você não força o dispositivo
+Use a aba **Imagem do disco** para copiar o dispositivo inteiro **uma única vez** para um arquivo `.img`. Ao
+terminar, o botão **Recuperar a partir da imagem** já abre a busca na cópia. Assim você não força o dispositivo
 doente a cada tentativa.
+
+<img src="docs/img/imagem-disco.webp" width="860" alt="Criando a imagem de um cartão com defeito">
+
+## ✨ A interface
+
+Feita para quem está nervoso por ter perdido as fotos — clara, calma e bonita:
+
+- **Passo a passo sempre à vista** (Escolher o local → Procurar → Escolher os arquivos → Salvar).
+- **A raposa do Fenec** acompanha você: fareja durante a busca, comemora quando os arquivos voltam.
+- **Ilha de progresso** no topo (como a Dynamic Island): troque de aba à vontade, a busca continua e você vê o andamento.
+- **Miniaturas** das fotos encontradas, prévia grande, filtros e busca — fluida mesmo com centenas de milhares de arquivos.
+- **Avisos que protegem você**: salvar no mesmo cartão, setores ilegíveis, falta de permissão de administrador.
+- **Tema escuro e claro**, atalhos de teclado (*Ctrl+1…4*, *Ctrl+F*, *Ctrl+A*, *Espaço*, setas) e respeito a “reduzir movimento”.
+
+<p align="center">
+  <img src="docs/img/tema-claro.webp" width="860" alt="Tema claro">
+</p>
 
 ## ✅ O que ele faz
 
@@ -111,7 +134,7 @@ doente a cada tentativa.
 - Ainda não suportados: APFS/HFS+ (Mac) e ext4 (Linux) na verificação rápida — mas a verificação profunda funciona neles.
 
 **Próximas versões:** áudio na reconstrução de vídeos, HFS+/APFS/ext4, reparo de RAW e de vídeos MOV de câmeras
-profissionais, retomada de verificação, tema escuro e instalador para Windows.
+profissionais, retomada de verificação e instalador para Windows.
 
 ## 🖥️ Linha de comando
 
@@ -132,8 +155,19 @@ python -m pip install -e .
 sudo -E recoveryfree          # Linux/macOS (no Windows: abra o terminal como Administrador)
 ```
 
+A interface já vem construída em `src/recoveryfree/gui/web`. Para mexer nela (React + Vite + Tailwind):
+
+```bash
+cd frontend
+npm install
+npm run dev          # abre no navegador com dados de demonstração (http://localhost:5173)
+npm run build        # gera src/recoveryfree/gui/web (a que o app usa)
+npm run build:demo   # gera docs/demo (a demonstração do site)
+```
+
 Gerar o executável: `pip install pyinstaller && python packaging/build.py` (saída em `dist/`).
 Rodar os testes: `pip install pytest Pillow && python -m pytest`.
+Abrir com as ferramentas de desenvolvedor: `RECOVERYFREE_DEBUG=1 python -m recoveryfree`.
 
 ## 🏗️ Como o código está organizado
 
@@ -148,23 +182,30 @@ src/recoveryfree/
 │   ├── recover.py        # grava os arquivos recuperados
 │   └── imaging.py        # imagem de disco setor a setor
 ├── repair/               # diagnóstico e reparo (jpeg, png, gif, mp4, office, pdf)
-├── gui/                  # interface (PySide6/Qt)
+├── gui/
+│   ├── app.py            # janela nativa (pywebview: WebView2 / WebKit / Qt WebEngine)
+│   ├── bridge.py         # ponte entre a interface e o motor (eventos de progresso)
+│   └── web/              # interface construída (gerada a partir de frontend/)
 └── cli.py                # linha de comando
-tests/                    # testes com imagens reais de FAT32, exFAT e NTFS
+frontend/                 # código da interface: React + Vite + Tailwind
+├── src/views/            # Recuperar, Reparar, Imagem do disco, Ajuda
+├── src/components/       # raposa animada, ilha de progresso, deserto, etapas
+└── src/mock.ts           # dados de demonstração (desenvolvimento e site)
+tests/                    # testes com imagens reais de FAT32, exFAT e NTFS (inclui a ponte)
 ```
 
 ## 🔄 Atualizações automáticas no GitHub
 
 - A cada envio de código, os **testes** rodam no Windows, Linux e macOS (aba *Actions*).
 - Sempre que a versão em `src/recoveryfree/__init__.py` muda, os **executáveis** de Windows, macOS e Linux são gerados e publicados em *Releases* automaticamente.
-- O **site** do projeto (pasta `docs/`) é publicado no GitHub Pages.
+- O **site** do projeto (pasta `docs/`, com a demonstração interativa em `docs/demo`) é publicado no GitHub Pages.
 
 ## ❓ Perguntas frequentes
 
 **O programa pode estragar meu cartão?** Não. A origem é aberta apenas para leitura.
 
 **Por que o arquivo recuperado não abre?** A área pode ter sido sobrescrita ou o arquivo estava fragmentado.
-Use a aba **Reparar arquivos** — muitas vezes ele volta a abrir.
+Use a aba **Reparar** — muitas vezes ele volta a abrir.
 
 **Os arquivos encontrados “por assinatura” estão sem nome.** É normal: após formatação o nome original se
 perde, mas o conteúdo é o mesmo. Eles ficam como `JPG_000001.jpg`, `MP4_000002.mp4` etc.
@@ -179,3 +220,7 @@ Encontrou um bug, tem um arquivo que não foi reparado ou uma ideia? Abra uma
 ## 📜 Licença
 
 [GNU GPL v3.0](LICENSE) — você pode usar, estudar, modificar e redistribuir, desde que mantenha o código aberto.
+
+## 🦊 Créditos
+
+Identidade visual (a raposa-do-deserto, cores e estilo) do **[Fenec Download](https://github.com/DhionathanRibeiro/Fenec-Download)**, projeto irmão do mesmo autor.

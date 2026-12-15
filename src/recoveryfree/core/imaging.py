@@ -12,7 +12,10 @@ import time
 from .reader import SafeReader
 
 
-def create_image(source: str, dest: str, progress=None, cancel=None, block: int = 4 * 1024 * 1024) -> dict:
+def create_image(source: str, dest: str, progress=None, cancel=None, block: int = 4 * 1024 * 1024,
+                 on_stats=None) -> dict:
+    """Copia `source` para `dest`. `on_stats(copiado, total, bytes_por_s, segundos_restantes, setores_ruins)`
+    é opcional e recebe os números crus (a interface formata do seu jeito)."""
     r = SafeReader(source)
     total = r.size
     if not total:
@@ -30,10 +33,12 @@ def create_image(source: str, dest: str, progress=None, cancel=None, block: int 
                 data += b"\0" * (n - len(data))
             out.write(data)
             pos += n
+            el = max(time.time() - t0, 0.001)
+            speed = pos / el
+            eta = (total - pos) / speed if speed else 0
+            if on_stats:
+                on_stats(pos, total, speed, eta, len(r.bad_sectors))
             if progress:
-                el = max(time.time() - t0, 0.001)
-                speed = pos / el
-                eta = (total - pos) / speed if speed else 0
                 progress(pos / total, f"{pos / 1e9:.2f} de {total / 1e9:.2f} GB — "
                                       f"{speed / 1e6:.1f} MB/s — faltam {int(eta // 60)} min {int(eta % 60)} s — "
                                       f"setores ruins: {len(r.bad_sectors)}")
