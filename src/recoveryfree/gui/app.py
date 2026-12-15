@@ -213,8 +213,10 @@ def _run() -> int:
         kw["gui"] = "edgechromium"  # nunca cair no motor antigo do Internet Explorer (tela em branco)
     elif sys.platform.startswith("linux"):
         kw["gui"] = "qt"  # Qt WebEngine (vem com o PySide6); não exige GTK instalado
+    # Ícone da janela: só no Linux. No Windows o ícone já vem do .exe — e passar um PNG ali derruba o app
+    # (o Windows só aceita .ico); no macOS quem define o ícone é o pacote .app.
     icon = os.path.join(WEB_DIR, "icon.png")
-    if os.path.exists(icon):
+    if sys.platform.startswith("linux") and os.path.exists(icon):
         kw["icon"] = icon
 
     print("Abrindo a janela:", kw.get("gui", "padrão"), "| interface:", index)

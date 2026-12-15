@@ -9,6 +9,8 @@ Todas as mudanças importantes do Fenec Recovery ficam registradas aqui.
   `FenecRecovery-Windows.exe`, `FenecRecovery-macOS.zip` e `FenecRecovery-Linux`.
 
 ### Correções
+- **Corrigido: o app não abria no Windows.** O ícone da janela era passado como PNG, e o Windows só aceita
+  `.ico`. Isso gerava um erro interno do .NET que fechava o app antes da janela aparecer.
 - **O app não fechava mais calado quando algo dava errado ao abrir.** Agora:
   - qualquer falha mostra uma janela com o motivo e o que fazer (por exemplo, instalar o Microsoft Edge WebView2 Runtime);
   - os detalhes ficam em `fenec-recovery.log`, na pasta de dados do app;

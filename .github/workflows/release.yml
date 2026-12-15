@@ -74,16 +74,16 @@ jobs:
         run: python -m pip install --upgrade pip -r requirements.txt pyinstaller
       - name: Abrir pelo Python, sem empacotar (Windows)
         if: runner.os == 'Windows'
-        continue-on-error: true
         shell: pwsh
         env:
           RECOVERYFREE_SMOKE: "1"
           PYTHONPATH: src
         run: |
           python -m recoveryfree
+          $code = $LASTEXITCODE
           Get-Content "$env:APPDATA\FenecRecovery\fenec-recovery.log" -ErrorAction SilentlyContinue
           Remove-Item "$env:APPDATA\FenecRecovery\fenec-recovery.log" -ErrorAction SilentlyContinue
-          exit $LASTEXITCODE
+          exit $code
       - name: Gerar executável
         run: python packaging/build.py
       # Abre o executável final, confere se a interface desenhou e fecha sozinho.
