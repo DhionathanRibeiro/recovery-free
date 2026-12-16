@@ -1,0 +1,101 @@
+{
+  "name": "fenec-display",
+  "productName": "Fenec Display",
+  "version": "1.0.0",
+  "description": "Acesso remoto gratuito e de código aberto: veja e controle outro computador pelo número dele.",
+  "main": "src/main/main.js",
+  "author": "Dhionathan Ribeiro",
+  "license": "MIT",
+  "homepage": "https://github.com/DhionathanRibeiro/recovery-free/tree/main/fenec-display",
+  "bin": {
+    "fenec-display-server": "server/relay.js"
+  },
+  "scripts": {
+    "build:ui": "vite build --config renderer/vite.config.mts",
+    "start": "npm run build:ui && electron .",
+    "dev": "node scripts/dev.mjs",
+    "server": "node server/relay.js",
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc -p renderer/tsconfig.json",
+    "check": "node --check src/main/main.js && node --check src/main/preload.js && node --check src/main/signaling.js && node --check src/main/input.js && node --check src/main/files.js && node --check server/relay.js && npm test && npm run build:ui",
+    "dist": "npm run build:ui && electron-builder",
+    "dist:win": "npm run build:ui && electron-builder --win",
+    "dist:mac": "npm run build:ui && electron-builder --mac",
+    "dist:linux": "npm run build:ui && electron-builder --linux",
+    "e2e": "bash test/e2e/run.sh"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "^0.1.0-beta.13",
+    "@ui-sdk/react": "^0.1.0-beta.13",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.185.1",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^44.12.0",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
+  },
+  "build": {
+    "appId": "com.dhionathanribeiro.fenecdisplay",
+    "productName": "Fenec Display",
+    "copyright": "© Dhionathan Ribeiro",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/main/**/*",
+      "server/**/*",
+      "dist-renderer/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Fenec-Display-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Fenec Display"
+    },
+    "portable": {
+      "artifactName": "Fenec-Display-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "artifactName": "Fenec-Display-${version}-${arch}.${ext}",
+      "extendInfo": {
+        "NSScreenCaptureUsageDescription": "O Fenec Display transmite a sua tela para quem você autorizar.",
+        "NSMicrophoneUsageDescription": "O Fenec Display pode transmitir o som do computador durante uma sessão."
+      }
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Network",
+      "icon": "build/icon.png",
+      "artifactName": "Fenec-Display-${version}.${ext}"
+    }
+  },
+  "desktopName": "fenec-display.desktop"
+}

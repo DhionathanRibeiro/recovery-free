@@ -1,0 +1,481 @@
+@import 'tailwindcss';
+@source './';
+
+/* `dark:` segue <html data-theme="dark">, como espera o Liquid Glass. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+  --font-mono: 'Cascadia Code', ui-monospace, 'SF Mono', Menlo, monospace;
+  --color-fenec: #ff8a3d;
+  --color-fenec-2: #ffb36b;
+  --color-fenec-ink: #1a0d04;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  --bg: #f5f5f7;
+  --fg: #141416;
+  --fg-2: #55555d;
+  --fg-3: #8b8b94;
+  --line: rgba(0, 0, 0, 0.08);
+  --surface: #ffffff;
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-2: rgba(120, 120, 128, 0.2);
+  --seg: #ffffff;
+  --accent-soft: rgba(242, 118, 42, 0.12);
+  --accent-text: #c25412;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #111113;
+  --fg: #f5f5f7;
+  --fg-2: #a1a1a6;
+  --fg-3: #6e6e73;
+  --line: rgba(255, 255, 255, 0.08);
+  --surface: #1c1c1e;
+  --fill: rgba(118, 118, 128, 0.24);
+  --fill-2: rgba(118, 118, 128, 0.36);
+  --seg: #636366;
+  --accent-soft: rgba(255, 138, 61, 0.16);
+  --accent-text: #ffa463;
+  color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-fenec) 35%, transparent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  margin-top: 44px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--fg) 14%, transparent);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 0.35s var(--ease-out) both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.fade {
+  animation: fade 0.2s ease-out both;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.sk {
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--line) 0%, color-mix(in srgb, var(--fg) 12%, transparent) 50%, var(--line) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- abertura: o logo primeiro, depois uma transição leve para o app ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.splash-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 138, 61, 0.3), rgba(255, 138, 61, 0) 70%);
+  animation: splash-glow 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.splash-inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  transition:
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.6s ease;
+}
+.splash-logo {
+  width: 92px;
+  height: 92px;
+  animation: splash-logo 0.95s cubic-bezier(0.2, 0.9, 0.25, 1.12) both;
+}
+.splash-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fg);
+  animation: splash-name 0.75s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.splash-out {
+  opacity: 0;
+  pointer-events: none;
+}
+.splash-out .splash-inner {
+  transform: scale(1.18);
+  filter: blur(6px);
+}
+@keyframes splash-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(-8deg);
+    filter: blur(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes splash-name {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    letter-spacing: 0.18em;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    letter-spacing: -0.01em;
+  }
+}
+@keyframes splash-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* O app entra por baixo do logo que sai. Sem "forwards": um transform que ficasse prenderia o position: fixed. */
+.app-enter {
+  animation: app-enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes app-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo,
+  .splash-name,
+  .splash-glow,
+  .app-enter {
+    animation-duration: 0.01s;
+  }
+}
+
+/* ---------- barra de download rápido: janela transparente ---------- */
+html.quick,
+html.quick body {
+  background: transparent !important;
+  overflow: hidden;
+}
+.quick-in {
+  animation: quick-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes quick-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-6px);
+  }
+}
+@keyframes pulse-ring {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-fenec) 18%, transparent);
+  }
+}
+
+/* ---------- tela inicial: o deserto da raposa ---------- */
+.desert {
+  --dune-0: rgba(255, 138, 61, 0.07);
+  --dune-1: rgba(255, 138, 61, 0.12);
+  --dune-2: color-mix(in srgb, var(--bg) 78%, #ff8a3d);
+  --sun: rgba(255, 138, 61, 0.22);
+  --dust: rgba(255, 179, 107, 0.55);
+}
+:root:not([data-theme='dark']) .desert {
+  --dune-0: rgba(232, 160, 96, 0.16);
+  --dune-1: rgba(232, 150, 80, 0.22);
+  --dune-2: #f1dcc4;
+  --sun: rgba(255, 150, 70, 0.28);
+  --dust: rgba(200, 120, 60, 0.35);
+}
+.dune {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  will-change: transform;
+}
+.dune path {
+  fill: var(--dune-0);
+}
+.dune-0 {
+  height: 36%;
+  animation: dune-drift 140s linear infinite;
+}
+.dune-1 {
+  height: 27%;
+  animation: dune-drift 95s linear infinite reverse;
+}
+.dune-1 path {
+  fill: var(--dune-1);
+}
+.dune-2 {
+  height: 17%;
+  animation: dune-drift 70s linear infinite;
+}
+.dune-2 path {
+  fill: var(--dune-2);
+}
+@keyframes dune-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.desert-sun {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 560px;
+  height: 560px;
+  margin-left: -280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--sun), transparent 72%);
+  animation: sun-breathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes sun-breathe {
+  50% {
+    transform: scale(1.07);
+    opacity: 0.85;
+  }
+}
+.dust {
+  position: absolute;
+  bottom: 8%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--dust);
+  animation: dust-rise 16s linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes dust-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(40px, -55vh);
+    opacity: 0;
+  }
+}
+/* A fala da raposa entra a cada mudança. */
+.speak {
+  animation: speak-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes speak-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(6px);
+  }
+}
+.thought {
+  animation: thought-bob 3.2s ease-in-out infinite;
+}
+.thought-2 {
+  animation-delay: -1.2s;
+}
+@keyframes thought-bob {
+  50% {
+    transform: translateY(3px);
+  }
+}
+.clip-chip {
+  animation: speak-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.trail-item {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.zzz {
+  animation: zzz-float 2.6s ease-in-out infinite;
+}
+.zzz-2 {
+  animation-delay: -1.3s;
+}
+@keyframes zzz-float {
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dune,
+  .desert-sun,
+  .dust,
+  .thought,
+  .zzz {
+    animation: none;
+  }
+}
+/* Barra segmentada indeterminada: um grupo de segmentos acesos varre a barra. */
+.seg-scan {
+  opacity: 0;
+  animation: seg-scan 1.2s linear infinite;
+}
+@keyframes seg-scan {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0;
+  }
+}
+/* Ilha: cresce e encolhe com mola, como a Dynamic Island. */
+.island {
+  transition:
+    width 0.55s cubic-bezier(0.3, 1.35, 0.45, 1),
+    height 0.5s cubic-bezier(0.3, 1.35, 0.45, 1),
+    border-radius 0.5s ease,
+    opacity 0.25s ease,
+    transform 0.45s cubic-bezier(0.3, 1.45, 0.45, 1);
+}
+.island-detail {
+  animation: speak-in 0.35s 0.08s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* Painel que revela: altura de 0 a auto (grid) com o conteúdo saindo do desfoque. */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.reveal > div {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 0.35s ease,
+    filter 0.45s ease;
+}
+.reveal-open {
+  grid-template-rows: 1fr;
+}
+.reveal-open > div {
+  opacity: 1;
+  filter: none;
+}
+/* Anéis pontilhados em volta da raposa enquanto ela "fareja". */
+.ripple {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px dotted var(--color-fenec);
+  animation: ripple 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.ripple-2 {
+  animation-delay: -0.8s;
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+/* Cartão que "pinga" da ilha: nasce no canto da cápsula e cresce com mola. */
+.island-card {
+  transform-origin: 32px 0;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.35, 0.45, 1),
+    opacity 0.2s ease;
+}

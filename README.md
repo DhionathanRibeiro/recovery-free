@@ -235,6 +235,12 @@ perde, mas o conteúdo é o mesmo. Eles ficam como `JPG_000001.jpg`, `MP4_000002
 Encontrou um bug, tem um arquivo que não foi reparado ou uma ideia? Abra uma
 [issue](https://github.com/DhionathanRibeiro/recovery-free/issues). Pull requests são muito bem-vindos.
 
+## 🖥️ Também neste repositório: Fenec Display
+
+Acesso remoto gratuito e de código aberto, no estilo do AnyDesk: veja e controle outro computador pelo número dele,
+com pedido de aceite, senha de acesso não supervisionado, transferência de arquivos, chat e gravação. Está na pasta
+**[`fenec-display/`](fenec-display/README.md)**, com licença própria (MIT).
+
 ## 📜 Licença
 
 [GNU GPL v3.0](LICENSE) — você pode usar, estudar, modificar e redistribuir, desde que mantenha o código aberto.
